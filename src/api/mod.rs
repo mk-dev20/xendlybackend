@@ -203,7 +203,8 @@ pub async fn start_http_server() {
         .layer(cors)
         .layer(axum::middleware::from_fn(request_id_middleware));
 
-    let addr = SocketAddr::from(([127, 0, 0, 1], 8080));
+    let port = env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let addr: SocketAddr = format!("0.0.0.0:{}", port).parse().unwrap();
     println!("🚀 HTTP API running at http://{}/health", addr);
     println!("📚 API Documentation available at: http://{}/api/docs", addr);
     axum::serve(
